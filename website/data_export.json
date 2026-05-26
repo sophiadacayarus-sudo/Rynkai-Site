@@ -1,0 +1,746 @@
+{
+  "909019779023667270": {
+    "balance": 13974972190838,
+    "cars": [
+      "bugatti",
+      "bugatti",
+      "lambo",
+      "lambo",
+      "van",
+      "van",
+      "suv",
+      "suv"
+    ],
+    "clothes": [
+      "black-hoodie",
+      "shorts",
+      "slides"
+    ],
+    "wearing": [
+      "slides",
+      "black-hoodie",
+      "shorts"
+    ],
+    "last_work": 1779626728,
+    "fridge": [],
+    "vehicles": [
+      "private-jet",
+      "yacht",
+      "helicopter"
+    ],
+    "properties": [],
+    "last_bath": 1779686002,
+    "last_daily": 1779628201,
+    "last_gamble": 1779628163,
+    "married_to": 989152579420307516,
+    "achievements": [],
+    "total_earned": 14984972216032,
+    "total_spent": 10999981475073,
+    "gamble_wins": 2,
+    "gamble_losses": 2,
+    "children": [
+      "Isabella_6299",
+      "Amelia_5272",
+      "Jordan_5901"
+    ],
+    "relationship_points": 0,
+    "sick_children": {
+      "Amelia_5272": {
+        "illness": "infection",
+        "severity": 2,
+        "time_sick": 1779775795
+      }
+    },
+    "deceased_children": [],
+    "rynkai": {
+      "power": "infinity-fist",
+      "second_power": null,
+      "xp": 57,
+      "level": 1,
+      "hp": 99999999999999,
+      "max_hp": 99999999999999,
+      "atk": 99999999999999,
+      "def": 99999999999999,
+      "spd": 99999999999999,
+      "wins": 4,
+      "losses": 0,
+      "title": "Emperor & Empress of Rynkais",
+      "awakened": true,
+      "limit_broken": false,
+      "train_count": 2,
+      "power_inventory": [
+        "infinity-fist",
+        "infinite-rynkai"
+      ],
+      "equipped_powers": [
+        "infinity-fist"
+      ],
+      "custom_title": "Emperor & Empress of Rynkais"
+    }
+  },
+  "1409720524145299633": {
+    "balance": 229,
+    "cars": [],
+    "clothes": [
+      "jeans"
+    ],
+    "wearing": [],
+    "last_work": 1779693330,
+    "fridge": [],
+    "vehicles": [],
+    "properties": [],
+    "last_bath": 1779661406,
+    "last_daily": 1779659430,
+    "last_gamble": 0,
+    "married_to": null,
+    "achievements": [],
+    "total_earned": 221676,
+    "total_spent": 256102,
+    "gamble_wins": 19,
+    "gamble_losses": 12,
+    "children": [],
+    "relationship_points": 0,
+    "sick_children": {},
+    "deceased_children": [],
+    "rynkai": {
+      "power": "plasma-burst",
+      "second_power": null,
+      "xp": 6248,
+      "level": 125,
+      "hp": 659,
+      "max_hp": 659,
+      "atk": 5000232,
+      "def": 242,
+      "spd": 126,
+      "wins": 3,
+      "losses": 13,
+      "title": "Absolute",
+      "awakened": true,
+      "limit_broken": false,
+      "train_count": 377,
+      "power_inventory": [
+        "plasma-burst"
+      ],
+      "equipped_powers": [],
+      "binding_vow": "vow_of_ruin"
+    }
+  },
+  "1158310173534855180": {
+    "balance": 4432514,
+    "cars": [],
+    "clothes": [],
+    "wearing": [],
+    "last_work": 0,
+    "rynkai": {
+      "power": "ice-lance",
+      "second_power": null,
+      "xp": 0,
+      "level": 1,
+      "hp": 100,
+      "max_hp": 100,
+      "atk": 19,
+      "def": 12,
+      "spd": 12,
+      "wins": 0,
+      "losses": 1,
+      "title": "Novice",
+      "awakened": true,
+      "limit_broken": false,
+      "train_count": 0,
+      "power_inventory": [
+        "ice-lance"
+      ],
+      "equipped_powers": []
+    },
+    "fridge": [],
+    "vehicles": [],
+    "properties": [],
+    "last_bath": 0,
+    "last_daily": 0,
+    "last_gamble": 0,
+    "married_to": null,
+    "achievements": [],
+    "total_earned": 30066000,
+    "total_spent": 45633486,
+    "gamble_wins": 11,
+    "gamble_losses": 26,
+    "children": [],
+    "relationship_points": 0,
+    "sick_children": {},
+    "deceased_children": []
+  },
+  "1325994468398202890": {
+    "balance": 40269,
+    "cars": [
+      "sports"
+    ],
+    "clothes": [
+      "dress-pants",
+      "sneakers",
+      "shorts",
+      "white-tee",
+      "black-hoodie",
+      "flannel",
+      "tank-top",
+      "suit-jacket",
+      "crop-top",
+      "jeans",
+      "sweatpants",
+      "skirt",
+      "boots",
+      "heels",
+      "slides",
+      "cap",
+      "beanie",
+      "sunglasses",
+      "chain",
+      "backpack"
+    ],
+    "wearing": [
+      "sneakers",
+      "dress-pants"
+    ],
+    "last_work": 1779678561,
+    "fridge": [],
+    "vehicles": [
+      "bmw"
+    ],
+    "properties": [],
+    "last_bath": 1779695441,
+    "last_daily": 1779632476,
+    "last_gamble": 0,
+    "married_to": 1190617479039438892,
+    "achievements": [],
+    "total_earned": 10755515,
+    "total_spent": 7896987,
+    "gamble_wins": 54,
+    "gamble_losses": 46,
+    "children": [],
+    "relationship_points": 0,
+    "sick_children": {},
+    "deceased_children": [],
+    "rynkai": {
+      "power": "leaf-blade",
+      "second_power": null,
+      "xp": 45241,
+      "level": 904,
+      "hp": 9097,
+      "max_hp": 9097,
+      "atk": 3831,
+      "def": 3773,
+      "spd": 2190,
+      "wins": 16,
+      "losses": 6,
+      "title": "Absolute",
+      "awakened": true,
+      "limit_broken": false,
+      "train_count": 2729,
+      "power_inventory": [
+        "leaf-blade"
+      ],
+      "equipped_powers": [
+        "leaf-blade"
+      ],
+      "binding_vow": "vow_of_the_gambler"
+    }
+  },
+  "1322954165126697042": {
+    "balance": 101216,
+    "cars": [],
+    "clothes": [
+      "sweatpants"
+    ],
+    "wearing": [
+      "sweatpants"
+    ],
+    "last_work": 1779672382,
+    "fridge": [],
+    "vehicles": [],
+    "properties": [],
+    "last_bath": 1779695451,
+    "last_daily": 1779632495,
+    "last_gamble": 0,
+    "married_to": null,
+    "achievements": [],
+    "total_earned": 205251,
+    "total_spent": 54557,
+    "gamble_wins": 5,
+    "gamble_losses": 11,
+    "children": [
+      "Phoenix_4711"
+    ],
+    "relationship_points": 0,
+    "sick_children": {},
+    "deceased_children": [],
+    "rynkai": {
+      "power": "iron-knuckle",
+      "second_power": null,
+      "xp": 27673,
+      "level": 554,
+      "hp": 5645,
+      "max_hp": 5645,
+      "atk": 2365,
+      "def": 1282,
+      "spd": 1155,
+      "wins": 10,
+      "losses": 11,
+      "title": "Absolute",
+      "awakened": true,
+      "limit_broken": false,
+      "train_count": 1653,
+      "power_inventory": [
+        "iron-knuckle",
+        "void-slash",
+        "dark-matter"
+      ],
+      "equipped_powers": [],
+      "binding_vow": "vow_of_the_void"
+    }
+  },
+  "989152579420307516": {
+    "balance": 9999999885,
+    "cars": [],
+    "clothes": [
+      "black-hoodie",
+      "shorts",
+      "slides"
+    ],
+    "wearing": [
+      "shorts",
+      "black-hoodie",
+      "slides"
+    ],
+    "last_work": 0,
+    "fridge": [],
+    "vehicles": [],
+    "properties": [],
+    "last_bath": 1779632313,
+    "last_daily": 0,
+    "last_gamble": 0,
+    "married_to": 909019779023667270,
+    "achievements": [],
+    "total_earned": 0,
+    "total_spent": 0,
+    "gamble_wins": 0,
+    "gamble_losses": 0,
+    "children": [
+      "Isabella_6299",
+      "Charlotte_1410",
+      "Emma_6402",
+      "Amelia_5272"
+    ],
+    "relationship_points": 0,
+    "sick_children": {},
+    "deceased_children": [],
+    "rynkai": {
+      "power": "wind-blade",
+      "second_power": null,
+      "xp": 10,
+      "level": 1,
+      "hp": 999999999999999,
+      "max_hp": 999999999999999,
+      "atk": 999999999999999,
+      "def": 999999999999999,
+      "spd": 999999999999999,
+      "wins": 1,
+      "losses": 1,
+      "title": "Emperor & Empress of Rynkais",
+      "awakened": true,
+      "limit_broken": false,
+      "train_count": 1,
+      "power_inventory": [
+        "wind-blade",
+        "star-destroyer"
+      ],
+      "equipped_powers": [
+        "wind-blade",
+        "star-destroyer"
+      ],
+      "custom_title": "Emperor & Empress of Rynkais"
+    }
+  },
+  "551169835514593280": {
+    "balance": 30776,
+    "cars": [],
+    "clothes": [
+      "skirt",
+      "white-tee"
+    ],
+    "wearing": [
+      "skirt",
+      "white-tee"
+    ],
+    "last_work": 1779672283,
+    "fridge": [],
+    "vehicles": [],
+    "properties": [],
+    "last_bath": 1779672148,
+    "last_daily": 1779672260,
+    "last_gamble": 0,
+    "married_to": 1236181046970552413,
+    "achievements": [],
+    "total_earned": 36778,
+    "total_spent": 2125,
+    "gamble_wins": 4,
+    "gamble_losses": 3,
+    "children": [
+      "Isabella_7038"
+    ],
+    "relationship_points": 0,
+    "sick_children": {},
+    "deceased_children": [],
+    "rynkai": {
+      "power": "ice-lance",
+      "second_power": null,
+      "xp": 10072,
+      "level": 202,
+      "hp": 2045,
+      "max_hp": 2045,
+      "atk": 732,
+      "def": 711,
+      "spd": 410,
+      "wins": 7,
+      "losses": 9,
+      "title": "Absolute",
+      "awakened": true,
+      "limit_broken": false,
+      "train_count": 601,
+      "power_inventory": [
+        "ice-lance"
+      ],
+      "equipped_powers": [
+        "ice-lance"
+      ]
+    }
+  },
+  "1236181046970552413": {
+    "balance": 57500,
+    "cars": [],
+    "clothes": [],
+    "wearing": [],
+    "fridge": [
+      "chicken"
+    ],
+    "vehicles": [],
+    "properties": [],
+    "last_work": 1779770175,
+    "last_bath": 1779667379,
+    "last_daily": 0,
+    "last_gamble": 0,
+    "married_to": 551169835514593280,
+    "achievements": [],
+    "total_earned": 67854,
+    "total_spent": 45630,
+    "gamble_wins": 4,
+    "gamble_losses": 2,
+    "children": [
+      "Isabella_7038"
+    ],
+    "relationship_points": 0,
+    "sick_children": {},
+    "deceased_children": [],
+    "rynkai": {
+      "power": "void-armor",
+      "second_power": null,
+      "xp": 98115,
+      "level": 1963,
+      "hp": 18050,
+      "max_hp": 18050,
+      "atk": 6170,
+      "def": 6149,
+      "spd": 3699,
+      "wins": 4,
+      "losses": 2,
+      "title": "Absolute",
+      "awakened": true,
+      "limit_broken": true,
+      "train_count": 3738,
+      "power_inventory": [
+        "void-armor",
+        "titan-fist",
+        "thunder-clap",
+        "plasma-burst"
+      ],
+      "equipped_powers": [
+        "titan-fist",
+        "void-armor"
+      ]
+    }
+  },
+  "981461519529279528": {
+    "balance": 55918,
+    "cars": [],
+    "clothes": [],
+    "wearing": [],
+    "fridge": [],
+    "vehicles": [],
+    "properties": [],
+    "last_work": 1779629991,
+    "last_bath": 1779632302,
+    "last_daily": 1779628218,
+    "last_gamble": 0,
+    "married_to": null,
+    "achievements": [],
+    "total_earned": 147177,
+    "total_spent": 67548,
+    "gamble_wins": 3,
+    "gamble_losses": 9,
+    "children": [],
+    "relationship_points": 0,
+    "sick_children": {},
+    "deceased_children": [],
+    "rynkai": {
+      "power": "gale-fist",
+      "second_power": null,
+      "xp": 682,
+      "level": 14,
+      "hp": 244,
+      "max_hp": 244,
+      "atk": 66,
+      "def": 63,
+      "spd": 35,
+      "wins": 0,
+      "losses": 1,
+      "title": "Master",
+      "awakened": true,
+      "limit_broken": false,
+      "train_count": 40,
+      "power_inventory": [
+        "gale-fist"
+      ],
+      "equipped_powers": []
+    }
+  },
+  "1190617479039438892": {
+    "balance": 1745674,
+    "cars": [
+      "bugatti"
+    ],
+    "clothes": [],
+    "wearing": [],
+    "fridge": [],
+    "vehicles": [],
+    "properties": [],
+    "last_work": 0,
+    "last_bath": 0,
+    "last_daily": 1779738053,
+    "last_gamble": 0,
+    "married_to": 1325994468398202890,
+    "achievements": [],
+    "total_earned": 746032,
+    "total_spent": 10000258558,
+    "gamble_wins": 1,
+    "gamble_losses": 2,
+    "children": [
+      "Liam_6322",
+      "Olivia_3913",
+      "Luna_5006"
+    ],
+    "relationship_points": 0,
+    "sick_children": {
+      "Olivia_3913": {
+        "illness": "infection",
+        "severity": 3,
+        "time_sick": 1779735465
+      }
+    },
+    "deceased_children": [],
+    "rynkai": {
+      "power": "smoke-veil",
+      "second_power": null,
+      "xp": 1429,
+      "level": 27,
+      "hp": 367,
+      "max_hp": 367,
+      "atk": 100095,
+      "def": 100098,
+      "spd": 1,
+      "wins": 6,
+      "losses": 3,
+      "title": "Legend",
+      "awakened": true,
+      "limit_broken": false,
+      "train_count": 80,
+      "power_inventory": [
+        "smoke-veil",
+        "infinite-rynkai",
+        "infinity-fist"
+      ],
+      "equipped_powers": [
+        "infinite-rynkai",
+        "infinity-fist"
+      ],
+      "binding_vow": "vow_of_infinity"
+    }
+  },
+  "833225233354981386": {
+    "balance": 69412,
+    "cars": [],
+    "clothes": [],
+    "wearing": [],
+    "fridge": [],
+    "vehicles": [],
+    "properties": [],
+    "last_work": 1779635458,
+    "last_bath": 0,
+    "last_daily": 1779629953,
+    "last_gamble": 0,
+    "married_to": null,
+    "achievements": [],
+    "total_earned": 134541,
+    "total_spent": 83900,
+    "gamble_wins": 7,
+    "gamble_losses": 4,
+    "children": [],
+    "relationship_points": 0,
+    "sick_children": {},
+    "deceased_children": []
+  },
+  "1475627573437534442": {
+    "balance": 56896,
+    "cars": [],
+    "clothes": [
+      "crop-top",
+      "skirt",
+      "slides",
+      "beanie"
+    ],
+    "wearing": [
+      "crop-top",
+      "skirt",
+      "slides",
+      "beanie"
+    ],
+    "fridge": [],
+    "vehicles": [],
+    "properties": [],
+    "last_work": 0,
+    "last_bath": 0,
+    "last_daily": 0,
+    "last_gamble": 0,
+    "married_to": null,
+    "achievements": [],
+    "total_earned": 0,
+    "total_spent": 3000,
+    "gamble_wins": 0,
+    "gamble_losses": 1,
+    "children": [],
+    "relationship_points": 0,
+    "sick_children": {},
+    "deceased_children": [],
+    "rynkai": {
+      "power": "blood-moon",
+      "second_power": null,
+      "xp": 24,
+      "level": 1,
+      "hp": 100,
+      "max_hp": 100,
+      "atk": 30,
+      "def": 16,
+      "spd": 16,
+      "wins": 0,
+      "losses": 4,
+      "title": "Novice",
+      "awakened": true,
+      "limit_broken": false,
+      "train_count": 1,
+      "power_inventory": [
+        "blood-moon",
+        "infinity-armor"
+      ],
+      "equipped_powers": [
+        "infinity-armor"
+      ]
+    }
+  },
+  "1494943403832770651": {
+    "balance": 199,
+    "cars": [],
+    "clothes": [],
+    "wearing": [],
+    "fridge": [],
+    "vehicles": [],
+    "properties": [],
+    "last_work": 0,
+    "last_bath": 0,
+    "last_daily": 1779691105,
+    "last_gamble": 0,
+    "married_to": null,
+    "achievements": [],
+    "total_earned": 199,
+    "total_spent": 0,
+    "gamble_wins": 0,
+    "gamble_losses": 0,
+    "children": [],
+    "relationship_points": 0,
+    "sick_children": {},
+    "deceased_children": []
+  },
+  "_usernames": {
+    "1190617479039438892": {
+      "username": "siz1h",
+      "display_name": "Shizzyy"
+    },
+    "551169835514593280": {
+      "username": "zevimu",
+      "display_name": "zev."
+    },
+    "909019779023667270": {
+      "username": "ry_xi21",
+      "display_name": "ヘージャー"
+    },
+    "1322954165126697042": {
+      "username": "6uts_bers3rker",
+      "display_name": "Guts"
+    },
+    "368012844806963210": {
+      "username": "kiwichu__",
+      "display_name": "bot"
+    },
+    "833225233354981386": {
+      "username": "kylaz_fromminecraft",
+      "display_name": "Kylaz_"
+    },
+    "981461519529279528": {
+      "username": "monochrom3.n",
+      "display_name": "𝙼𝚘𝚗𝚘𝚌𝚑𝚛𝚘𝚖𝚎"
+    },
+    "989152579420307516": {
+      "username": "meowvvz",
+      "display_name": "meovii"
+    },
+    "1158310173534855180": {
+      "username": "silver_meggg",
+      "display_name": "Silver"
+    },
+    "1236181046970552413": {
+      "username": "3ndzio.",
+      "display_name": "Enz"
+    },
+    "1325994468398202890": {
+      "username": "muchimuchi001",
+      "display_name": "Muchi"
+    },
+    "1409720524145299633": {
+      "username": "imnotzeru_02373",
+      "display_name": "Imnotzeru"
+    },
+    "1472330450264395806": {
+      "username": "a3sth",
+      "display_name": "Aesth"
+    },
+    "1475627573437534442": {
+      "username": "._autisticism",
+      "display_name": "Maru"
+    },
+    "1494580708273029200": {
+      "username": "strawberylthesecond_53506",
+      "display_name": "⋆. 𐙚 ˚𝓢𝓽𝓻𝓪𝔀𝓫𝓮𝓻𝔂𝓵🍓⋆."
+    },
+    "1494943403832770651": {
+      "username": "james_670131",
+      "display_name": "𝑳𝒆𝒈𝒆𝒏𝒅 𝑪𝒉𝒐𝒔𝒐"
+    }
+  },
+  "_lastUpdated": 1779777448911
+}

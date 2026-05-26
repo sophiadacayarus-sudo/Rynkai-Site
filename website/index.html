@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>RYNKAI</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;600&display=swap" rel="stylesheet"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{overflow:hidden;background:#000;font-family:'Inter',sans-serif;}
+canvas{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;}
+
+/* VOID CRACKS */
+.cracks{position:fixed;top:0;left:0;width:100%;height:100%;z-index:1;pointer-events:none;}
+.crack{position:absolute;background:linear-gradient(90deg,transparent,rgba(138,43,226,0.15),rgba(75,0,130,0.1),transparent);filter:blur(1px);}
+.c1{width:2px;height:40vh;top:10%;left:20%;transform:rotate(15deg);animation:crackPulse 4s ease-in-out infinite;}
+.c2{width:1px;height:25vh;top:30%;left:22%;transform:rotate(25deg);animation:crackPulse 4s ease-in-out infinite 0.5s;}
+.c3{width:2px;height:50vh;top:5%;right:25%;transform:rotate(-12deg);animation:crackPulse 5s ease-in-out infinite 1s;}
+.c4{width:1px;height:20vh;top:20%;right:22%;transform:rotate(-30deg);animation:crackPulse 5s ease-in-out infinite 1.5s;}
+.c5{width:1px;height:30vh;bottom:15%;left:35%;transform:rotate(8deg);animation:crackPulse 6s ease-in-out infinite 0.3s;}
+@keyframes crackPulse{0%,100%{opacity:0.3;}50%{opacity:1;filter:blur(0px) drop-shadow(0 0 4px rgba(138,43,226,0.8));}}
+
+/* VOID ORBS */
+.orb{position:fixed;border-radius:50%;pointer-events:none;z-index:1;}
+.orb1{width:300px;height:300px;top:-100px;left:-100px;background:radial-gradient(circle,rgba(75,0,130,0.2) 0%,transparent 70%);animation:orbFloat 8s ease-in-out infinite;}
+.orb2{width:400px;height:400px;bottom:-150px;right:-100px;background:radial-gradient(circle,rgba(138,43,226,0.15) 0%,transparent 70%);animation:orbFloat 10s ease-in-out infinite reverse;}
+.orb3{width:200px;height:200px;top:40%;left:50%;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(255,215,0,0.04) 0%,transparent 70%);animation:orbFloat 6s ease-in-out infinite 2s;}
+@keyframes orbFloat{0%,100%{transform:scale(1) translate(0,0);}50%{transform:scale(1.1) translate(10px,-10px);}}
+
+/* LANDING */
+.landing{position:fixed;top:0;left:0;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:10;transition:opacity 0.8s ease;}
+
+/* LOGO */
+.logo-wrap{text-align:center;margin-bottom:3rem;animation:voidRise 1.2s ease forwards;}
+@keyframes voidRise{from{opacity:0;transform:translateY(40px);}to{opacity:1;transform:translateY(0);}}
+.logo-eyebrow{font-size:0.65rem;letter-spacing:0.5em;color:rgba(138,43,226,0.6);text-transform:uppercase;margin-bottom:0.75rem;}
+.logo-main{font-family:'Orbitron',sans-serif;font-size:clamp(4rem,13vw,9rem);font-weight:900;letter-spacing:0.15em;color:#fff;position:relative;display:inline-block;}
+.logo-main::before{content:'RYNKAI';position:absolute;top:0;left:0;background:linear-gradient(135deg,rgba(138,43,226,0.8),rgba(75,0,130,0.6),rgba(255,215,0,0.3));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;filter:blur(8px);animation:voidGlow 3s ease-in-out infinite alternate;}
+.logo-main-text{position:relative;background:linear-gradient(135deg,#fff 0%,rgba(255,255,255,0.9) 40%,rgba(200,150,255,0.8) 70%,#fff 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+@keyframes voidGlow{from{filter:blur(6px);opacity:0.6;}to{filter:blur(12px);opacity:1;}}
+.logo-sub{font-size:clamp(0.65rem,1.5vw,0.85rem);letter-spacing:0.35em;color:rgba(255,255,255,0.25);text-transform:uppercase;margin-top:0.6rem;}
+
+/* BUTTONS */
+.btn-group{display:flex;flex-direction:column;align-items:center;gap:0.85rem;width:100%;max-width:300px;animation:voidRise 1.2s ease 0.3s both;}
+.btn-discord{display:flex;align-items:center;justify-content:center;gap:0.75rem;padding:0.85rem 2rem;font-family:'Inter',sans-serif;font-size:0.88rem;font-weight:600;letter-spacing:0.06em;color:#fff;background:rgba(88,101,242,0.15);border:1px solid rgba(88,101,242,0.4);border-radius:4px;cursor:pointer;width:100%;transition:all 0.25s;position:relative;overflow:hidden;}
+.btn-discord::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(88,101,242,0.1),transparent);opacity:0;transition:opacity 0.25s;}
+.btn-discord:hover{background:rgba(88,101,242,0.25);border-color:rgba(88,101,242,0.7);box-shadow:0 0 20px rgba(88,101,242,0.3),inset 0 0 20px rgba(88,101,242,0.05);}
+.btn-discord:hover::before{opacity:1;}
+.btn-discord svg{width:18px;height:18px;fill:#fff;flex-shrink:0;}
+.divider-row{display:flex;align-items:center;gap:0.75rem;width:100%;color:rgba(255,255,255,0.12);font-size:0.68rem;letter-spacing:0.15em;}
+.divider-row::before,.divider-row::after{content:'';flex:1;height:1px;background:rgba(255,255,255,0.06);}
+.btn-guest{display:flex;align-items:center;justify-content:center;gap:0.5rem;padding:0.7rem 1.5rem;font-family:'Inter',sans-serif;font-size:0.78rem;font-weight:400;letter-spacing:0.1em;color:rgba(255,255,255,0.3);background:transparent;border:1px solid rgba(255,255,255,0.07);border-radius:4px;cursor:pointer;width:100%;transition:all 0.25s;}
+.btn-guest:hover{color:rgba(255,255,255,0.6);border-color:rgba(255,255,255,0.15);}
+.guest-note{font-size:0.62rem;color:rgba(255,255,255,0.12);text-align:center;letter-spacing:0.04em;line-height:1.6;}
+
+/* BOTTOM SIGIL */
+.sigil{position:fixed;bottom:2rem;left:50%;transform:translateX(-50%);z-index:10;display:flex;flex-direction:column;align-items:center;gap:0.5rem;opacity:0.3;}
+.sigil-line{width:1px;height:40px;background:linear-gradient(to bottom,transparent,rgba(138,43,226,0.6),transparent);}
+.sigil-dot{width:4px;height:4px;border-radius:50%;background:rgba(138,43,226,0.8);animation:sigilPulse 2s ease-in-out infinite;}
+@keyframes sigilPulse{0%,100%{transform:scale(1);opacity:0.5;}50%{transform:scale(1.5);opacity:1;}}
+
+/* MODAL */
+.modal-overlay{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.85);z-index:100;display:none;align-items:center;justify-content:center;backdrop-filter:blur(12px);}
+.modal-overlay.show{display:flex;}
+.modal{background:rgba(5,0,15,0.98);border:1px solid rgba(138,43,226,0.2);border-radius:2px;padding:2rem;max-width:340px;width:90%;text-align:center;animation:modalIn 0.25s ease;position:relative;overflow:hidden;}
+.modal::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(138,43,226,0.6),transparent);}
+@keyframes modalIn{from{opacity:0;transform:scale(0.95) translateY(10px);}to{opacity:1;transform:scale(1) translateY(0);}}
+.modal-icon{font-size:1.8rem;margin-bottom:1rem;opacity:0.7;}
+.modal h3{font-family:'Orbitron',sans-serif;font-size:0.85rem;font-weight:700;letter-spacing:0.2em;color:rgba(255,255,255,0.8);margin-bottom:0.75rem;text-transform:uppercase;}
+.modal p{font-size:0.78rem;color:rgba(255,255,255,0.3);line-height:1.7;margin-bottom:1.5rem;}
+.modal p strong{color:rgba(255,255,255,0.55);}
+.modal-btns{display:flex;gap:0.6rem;}
+.modal-cancel{flex:1;padding:0.65rem;border-radius:2px;border:1px solid rgba(255,255,255,0.07);background:transparent;color:rgba(255,255,255,0.25);font-size:0.78rem;cursor:pointer;transition:all 0.2s;letter-spacing:0.05em;}
+.modal-cancel:hover{border-color:rgba(255,255,255,0.15);color:rgba(255,255,255,0.5);}
+.modal-confirm{flex:1;padding:0.65rem;border-radius:2px;border:1px solid rgba(138,43,226,0.3);background:rgba(138,43,226,0.08);color:rgba(200,150,255,0.8);font-size:0.78rem;font-weight:600;cursor:pointer;transition:all 0.2s;letter-spacing:0.05em;}
+.modal-confirm:hover{background:rgba(138,43,226,0.15);border-color:rgba(138,43,226,0.5);}
+</style>
+</head>
+<body>
+<canvas id="stars"></canvas>
+<div class="cracks">
+  <div class="crack c1"></div><div class="crack c2"></div>
+  <div class="crack c3"></div><div class="crack c4"></div>
+  <div class="crack c5"></div>
+</div>
+<div class="orb orb1"></div>
+<div class="orb orb2"></div>
+<div class="orb orb3"></div>
+
+<div class="landing" id="landing">
+  <div class="logo-wrap">
+    <div class="logo-eyebrow">House of the Rynkais</div>
+    <div class="logo-main"><span class="logo-main-text">RYNKAI</span></div>
+    <div class="logo-sub">Awaken. Train. Transcend.</div>
+  </div>
+  <div class="btn-group">
+    <button class="btn-discord" onclick="loginDiscord()">
+      <svg viewBox="0 0 24 24"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057c.002.022.015.043.03.056a19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03z"/></svg>
+      Login with Discord
+    </button>
+    <div class="divider-row">or</div>
+    <button class="btn-guest" onclick="showGuestModal()">Continue as Guest</button>
+    <div class="guest-note">Guest mode — stats are read only &amp; not saved</div>
+  </div>
+</div>
+
+<div class="sigil"><div class="sigil-line"></div><div class="sigil-dot"></div></div>
+
+<!-- Guest modal -->
+<div class="modal-overlay" id="guestModal">
+  <div class="modal">
+    <div class="modal-icon">&#x26A0;</div>
+    <h3>Guest Mode</h3>
+    <p>You're entering as a guest.<br/><strong>Note:</strong> Your progress will not be saved. Stats are read-only. Login with Discord to access your personal data.</p>
+    <div class="modal-btns">
+      <button class="modal-cancel" onclick="closeGuestModal()">Go Back</button>
+      <button class="modal-confirm" onclick="enterAsGuest()">Continue</button>
+    </div>
+  </div>
+</div>
+
+<iframe id="ytPlayer" style="display:none" allow="autoplay"></iframe>
+<script src="https://www.youtube.com/iframe_api"></script>
+<script>
+const CLIENT_ID = "1508082686483239103";
+const REDIRECT_URI = "https://rynkai.netlify.app/callback.html";
+
+let ytPlayer, _pendingPlay=false;
+function onYouTubeIframeAPIReady(){
+  ytPlayer = new YT.Player('ytPlayer',{
+    videoId: "vBKFMDaHNgs",
+    playerVars:{autoplay:0,controls:0,loop:1,playlist:"vBKFMDaHNgs"},
+    events:{
+      onReady: function(e){
+        e.target.setVolume(18);
+        if(_pendingPlay){ e.target.playVideo(); }
+      }
+    }
+  });
+}
+function startMusic(){
+  sessionStorage.setItem('autoplayMusic','1');
+  _pendingPlay = true;
+  if(ytPlayer&&ytPlayer.playVideo) ytPlayer.playVideo();
+}
+
+function loginDiscord(){
+  startMusic();
+  const url=`https://discord.com/oauth2/authorize?client_id=${CLIENT_ID}&redirect_uri=${encodeURIComponent(REDIRECT_URI)}&response_type=token&scope=identify`;
+  document.getElementById('landing').style.opacity='0';
+  setTimeout(()=>{ window.location.href=url; },700);
+}
+function showGuestModal(){ document.getElementById('guestModal').classList.add('show'); }
+function closeGuestModal(){ document.getElementById('guestModal').classList.remove('show'); }
+function enterAsGuest(){
+  startMusic();
+  sessionStorage.setItem('guestMode','1');
+  document.getElementById('landing').style.opacity='0';
+  setTimeout(()=>{ window.location.href='dashboard.html'; },700);
+}
+
+// Void particle canvas
+const canvas=document.getElementById('stars');
+const ctx=canvas.getContext('2d');
+let particles=[];
+function resize(){
+  canvas.width=window.innerWidth; canvas.height=window.innerHeight;
+  particles=[];
+  for(let i=0;i<200;i++){
+    particles.push({
+      x:Math.random()*canvas.width, y:Math.random()*canvas.height,
+      r:Math.random()*1.2+0.1,
+      o:Math.random()*0.6+0.1,
+      tw:Math.random()*Math.PI*2,
+      speed:Math.random()*0.015+0.003,
+      // some particles are purple-tinted
+      purple:Math.random()<0.15
+    });
+  }
+}
+function draw(){
+  ctx.fillStyle='rgba(0,0,2,0.92)';
+  ctx.fillRect(0,0,canvas.width,canvas.height);
+  particles.forEach(p=>{
+    p.tw+=p.speed;
+    const o=p.o*(0.5+0.5*Math.sin(p.tw));
+    ctx.beginPath();
+    ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+    ctx.fillStyle=p.purple?`rgba(138,43,226,${o})`:`rgba(255,255,255,${o*0.7})`;
+    ctx.fill();
+  });
+  requestAnimationFrame(draw);
+}
+window.addEventListener('resize',resize);
+resize(); draw();
+</script>
+</body>
+</html>

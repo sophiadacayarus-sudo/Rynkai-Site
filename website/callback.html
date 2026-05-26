@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>RYNKAI — Logging in...</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;600&display=swap" rel="stylesheet"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:#000;color:#fff;font-family:'Inter',sans-serif;display:flex;align-items:center;justify-content:center;height:100vh;flex-direction:column;gap:1.5rem;}
+.logo{font-family:'Orbitron',sans-serif;font-size:2rem;font-weight:900;background:linear-gradient(135deg,#fff,#ffd700,#ff8c00);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.status{font-size:0.85rem;color:rgba(255,255,255,0.4);letter-spacing:0.15em;text-transform:uppercase;}
+.spinner{width:36px;height:36px;border:3px solid rgba(255,215,0,0.15);border-top-color:#ffd700;border-radius:50%;animation:spin 0.8s linear infinite;}
+@keyframes spin{to{transform:rotate(360deg);}}
+</style>
+</head>
+<body>
+<div class="logo">RYNKAI</div>
+<div class="spinner"></div>
+<div class="status" id="status">Authenticating...</div>
+<script>
+async function handleCallback(){
+  const hash = window.location.hash.substring(1);
+  const params = new URLSearchParams(hash);
+  const token = params.get('access_token');
+  const error = params.get('error');
+
+  if(error || !token){
+    document.getElementById('status').textContent = 'Login failed. Redirecting...';
+    setTimeout(()=>{ window.location.href='index.html'; }, 2000);
+    return;
+  }
+
+  document.getElementById('status').textContent = 'Fetching your profile...';
+
+  try{
+    const res = await fetch('https://discord.com/api/users/@me', {
+      headers:{ Authorization: `Bearer ${token}` }
+    });
+    const user = await res.json();
+
+    // Save user info to sessionStorage
+    sessionStorage.setItem('discordUser', JSON.stringify({
+      id: user.id,
+      username: user.username,
+      display_name: user.global_name || user.username,
+      avatar: user.avatar
+        ? `https://cdn.discordapp.com/avatars/${user.id}/${user.avatar}.png`
+        : `https://cdn.discordapp.com/embed/avatars/${parseInt(user.discriminator||0)%5}.png`
+    }));
+    sessionStorage.setItem('autoplayMusic','1');
+
+    document.getElementById('status').textContent = `Welcome, ${user.global_name || user.username}!`;
+    setTimeout(()=>{ window.location.href='dashboard.html'; }, 800);
+  } catch(e){
+    document.getElementById('status').textContent = 'Something went wrong. Redirecting...';
+    setTimeout(()=>{ window.location.href='index.html'; }, 2000);
+  }
+}
+handleCallback();
+</script>
+</body>
+</html>

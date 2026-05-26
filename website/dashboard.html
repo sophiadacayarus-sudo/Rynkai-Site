@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>RYNKAI - House of the Rynkais</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;600&display=swap" rel="stylesheet"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{--gold:#ffd700;--gold2:#ff8c00;--purple:#a855f7;--red:#f87171;--blue:#60a5fa;--green:#4ade80;--void:#8b2be2;}
+body{background:#000;color:#fff;font-family:"Inter",sans-serif;overflow-x:hidden;scroll-behavior:smooth;}
+canvas#bg{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;}
+.nebula{position:fixed;top:0;left:0;width:100%;height:100%;z-index:1;pointer-events:none;}
+.n1{background:radial-gradient(ellipse at 10% 40%,rgba(75,0,130,0.12) 0%,transparent 60%);}
+.n2{background:radial-gradient(ellipse at 90% 20%,rgba(138,43,226,0.08) 0%,transparent 55%);}
+.n3{background:radial-gradient(ellipse at 50% 90%,rgba(75,0,130,0.06) 0%,transparent 50%);}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:0.9rem 2.5rem;background:rgba(0,0,0,0.8);backdrop-filter:blur(24px);border-bottom:1px solid rgba(138,43,226,0.15);}
+.nav-logo{font-family:"Orbitron",sans-serif;font-size:1.3rem;font-weight:900;background:linear-gradient(135deg,#fff,rgba(200,150,255,0.9));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;text-decoration:none;letter-spacing:0.1em;}
+.nav-links{display:flex;gap:2rem;}
+.nav-links a{color:rgba(255,255,255,0.35);text-decoration:none;font-size:0.78rem;letter-spacing:0.12em;text-transform:uppercase;transition:color 0.2s;}
+.nav-links a:hover{color:rgba(200,150,255,0.8);}
+.nav-right{display:flex;align-items:center;gap:1rem;}
+.last-updated{font-size:0.68rem;color:rgba(255,255,255,0.15);letter-spacing:0.05em;}
+.user-pill{display:flex;align-items:center;gap:0.6rem;padding:0.3rem 0.8rem 0.3rem 0.3rem;background:rgba(138,43,226,0.08);border:1px solid rgba(138,43,226,0.2);border-radius:50px;}
+.user-avatar{width:26px;height:26px;border-radius:50%;object-fit:cover;}
+.user-name{font-size:0.75rem;color:rgba(255,255,255,0.6);font-weight:500;}
+.guest-pill{font-size:0.7rem;color:rgba(255,255,255,0.25);padding:0.3rem 0.8rem;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);border-radius:50px;}
+.logout-btn{font-size:0.68rem;color:rgba(255,80,80,0.4);cursor:pointer;background:none;border:none;padding:0;letter-spacing:0.05em;}
+.logout-btn:hover{color:rgba(255,80,80,0.7);}
+.hero{position:relative;z-index:10;padding:7rem 2.5rem 3rem;max-width:1200px;margin:0 auto;}
+.hero h1{font-family:"Orbitron",sans-serif;font-size:clamp(1.8rem,4vw,3rem);font-weight:900;letter-spacing:0.1em;background:linear-gradient(135deg,#fff 0%,rgba(200,150,255,0.9) 50%,var(--gold) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.hero p{margin-top:0.5rem;color:rgba(255,255,255,0.25);font-size:0.85rem;letter-spacing:0.15em;text-transform:uppercase;}
+main{position:relative;z-index:10;}
+.section{padding:2rem 2.5rem 4rem;max-width:1200px;margin:0 auto;}
+.section-title{font-family:"Orbitron",sans-serif;font-size:0.9rem;font-weight:700;letter-spacing:0.25em;text-transform:uppercase;margin-bottom:1.5rem;display:flex;align-items:center;gap:1rem;}
+.section-title::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(138,43,226,0.3),transparent);}
+.gold{color:var(--gold);}
+.purple{color:rgba(180,120,255,0.9);}
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1rem;}
+.stat-card{background:rgba(255,255,255,0.02);border:1px solid rgba(138,43,226,0.12);border-radius:12px;padding:1.5rem 1rem;text-align:center;transition:border-color 0.3s,transform 0.3s;cursor:default;}
+.stat-card:hover{border-color:rgba(138,43,226,0.35);transform:translateY(-4px);}
+.stat-icon{font-size:1.3rem;margin-bottom:0.5rem;}
+.stat-num{font-family:"Orbitron",sans-serif;font-size:1.6rem;font-weight:700;color:rgba(200,150,255,0.9);line-height:1;}
+.stat-label{font-size:0.65rem;letter-spacing:0.18em;text-transform:uppercase;color:rgba(255,255,255,0.25);margin-top:0.4rem;}
+.leaderboard{display:flex;flex-direction:column;gap:0.5rem;}
+.lb-row{display:grid;grid-template-columns:3rem 1fr auto;align-items:center;gap:1rem;padding:0.85rem 1.4rem;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.04);border-radius:8px;transition:all 0.2s;}
+.lb-row:hover{background:rgba(138,43,226,0.05);border-color:rgba(138,43,226,0.2);transform:translateX(4px);}
+.lb-row.top-1{border-color:rgba(255,215,0,0.2);background:rgba(255,215,0,0.03);}
+.lb-row.top-2{border-color:rgba(192,192,192,0.15);}
+.lb-row.top-3{border-color:rgba(205,127,50,0.15);}
+.lb-row.is-me{border-color:rgba(138,43,226,0.4);background:rgba(138,43,226,0.06);}
+.lb-row.is-me .lb-name::after{content:" — You";color:rgba(180,120,255,0.5);font-size:0.7rem;}
+.lb-rank{font-family:"Orbitron",sans-serif;font-size:1rem;font-weight:700;text-align:center;}
+.rank-1{color:var(--gold);}.rank-2{color:#c0c0c0;}.rank-3{color:#cd7f32;}
+.lb-name{font-size:0.9rem;font-weight:500;color:rgba(255,255,255,0.8);}
+.lb-power{font-size:0.7rem;color:rgba(255,255,255,0.25);letter-spacing:0.05em;}
+.lb-val{font-family:"Orbitron",sans-serif;font-size:0.82rem;color:var(--gold);text-align:right;}
+.rynkai-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:1rem;}
+.rynkai-card{background:rgba(255,255,255,0.02);border-radius:12px;padding:1.25rem;border:1px solid rgba(255,255,255,0.05);transition:transform 0.2s,box-shadow 0.2s;}
+.rynkai-card:hover{transform:translateY(-4px);box-shadow:0 8px 30px rgba(0,0,0,0.5);}
+.rynkai-card.is-me{border-color:rgba(138,43,226,0.4);box-shadow:0 0 20px rgba(138,43,226,0.1);}
+.rynkai-header{display:flex;align-items:center;gap:0.85rem;margin-bottom:0.9rem;}
+.rynkai-avatar{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0;border:2px solid rgba(255,255,255,0.08);}
+.rynkai-name{font-weight:600;font-size:1rem;line-height:1.2;}
+.rynkai-title{font-size:0.65rem;color:rgba(255,255,255,0.3);letter-spacing:0.08em;margin-top:0.15rem;}
+.rynkai-power-name{font-size:0.8rem;font-weight:600;color:rgba(255,255,255,0.7);margin:0.6rem 0 0.5rem;}
+.rynkai-stats{display:flex;gap:0.4rem;flex-wrap:wrap;}
+.rs{background:rgba(255,255,255,0.04);border-radius:5px;padding:0.2rem 0.45rem;font-size:0.65rem;color:rgba(255,255,255,0.45);}
+.rs.atk{color:var(--red);background:rgba(248,113,113,0.07);}
+.rs.def{color:var(--blue);background:rgba(96,165,250,0.07);}
+.rs.spd{color:var(--green);background:rgba(74,222,128,0.07);}
+.rs.lv{color:rgba(200,150,255,0.9);background:rgba(138,43,226,0.08);}
+/* THRONE */
+.throne-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:1.5rem;margin-bottom:2.5rem;}
+.throne-card{position:relative;border-radius:16px;padding:2rem 1.75rem;overflow:hidden;border:1px solid rgba(255,215,0,0.35);background:linear-gradient(135deg,rgba(15,5,0,0.98),rgba(30,15,0,0.95));animation:throneGlow 4s ease-in-out infinite alternate;transition:transform 0.3s;}
+.throne-card:hover{transform:translateY(-6px);}
+@keyframes throneGlow{from{box-shadow:0 0 30px rgba(255,180,0,0.1),0 0 60px rgba(255,100,0,0.05);}to{box-shadow:0 0 60px rgba(255,215,0,0.25),0 0 120px rgba(255,140,0,0.12);}}
+.throne-particles{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;overflow:hidden;border-radius:16px;}
+.throne-particle{position:absolute;width:3px;height:3px;border-radius:50%;opacity:0;animation:particleFloat var(--dur) ease-in infinite;animation-delay:var(--delay);left:var(--x);bottom:-10px;}
+@keyframes particleFloat{0%{opacity:0;transform:translateY(0) scale(1);}20%{opacity:0.8;}80%{opacity:0.4;}100%{opacity:0;transform:translateY(-200px) scale(0.3) translateX(var(--drift));}}
+.throne-crown{position:absolute;top:1rem;right:1.25rem;font-size:1.5rem;animation:crownFloat 3s ease-in-out infinite;}
+@keyframes crownFloat{0%,100%{transform:translateY(0) rotate(-5deg);}50%{transform:translateY(-6px) rotate(5deg);}}
+.throne-badge{display:inline-flex;align-items:center;gap:0.4rem;padding:0.22rem 0.75rem;border-radius:20px;font-size:0.62rem;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;background:rgba(255,215,0,0.1);border:1px solid rgba(255,215,0,0.4);color:var(--gold);margin-bottom:1rem;animation:badgePulse 2s ease-in-out infinite;}
+@keyframes badgePulse{0%,100%{box-shadow:0 0 6px rgba(255,215,0,0.2);}50%{box-shadow:0 0 18px rgba(255,215,0,0.5);}}
+.throne-avatar{width:60px;height:60px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.7rem;flex-shrink:0;border:2px solid rgba(255,215,0,0.5);animation:avatarGlow 3s ease-in-out infinite alternate;}
+@keyframes avatarGlow{from{box-shadow:0 0 8px rgba(255,215,0,0.15);}to{box-shadow:0 0 25px rgba(255,215,0,0.5);}}
+.throne-name{font-weight:700;font-size:1.15rem;background:linear-gradient(135deg,#fff 0%,var(--gold) 60%,var(--gold2) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.throne-role{font-size:0.68rem;letter-spacing:0.12em;text-transform:uppercase;color:rgba(255,215,0,0.5);margin-top:0.2rem;}
+.throne-divider{height:1px;background:linear-gradient(90deg,transparent,rgba(255,215,0,0.25),transparent);margin:0.9rem 0;}
+.throne-power-name{font-size:0.9rem;font-weight:600;color:rgba(255,255,255,0.85);margin:0.7rem 0 0.5rem;}
+.throne-stats{display:flex;gap:0.45rem;flex-wrap:wrap;}
+.ts{border-radius:5px;padding:0.22rem 0.55rem;font-size:0.67rem;}
+.ts.lv{color:var(--gold);background:rgba(255,215,0,0.08);border:1px solid rgba(255,215,0,0.15);}
+.ts.atk{color:var(--red);background:rgba(248,113,113,0.07);}
+.ts.def{color:var(--blue);background:rgba(96,165,250,0.07);}
+.ts.spd{color:var(--green);background:rgba(74,222,128,0.07);}
+.ts.wl{color:rgba(255,255,255,0.4);background:rgba(255,255,255,0.03);}
+.throne-shimmer{position:absolute;top:0;left:-100%;width:60%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,215,0,0.03),transparent);animation:shimmer 4s ease-in-out infinite;pointer-events:none;}
+@keyframes shimmer{0%{left:-100%;}100%{left:200%;}}
+.throne-title{font-family:"Orbitron",sans-serif;font-size:0.9rem;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;margin-bottom:1.5rem;display:flex;align-items:center;gap:1rem;color:var(--gold);}
+.throne-title::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(255,215,0,0.4),transparent);}
+.tier-badge{display:inline-block;padding:0.16rem 0.5rem;border-radius:20px;font-size:0.6rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;}
+.tier-1{background:rgba(150,150,150,0.12);color:#888;border:1px solid rgba(150,150,150,0.2);}
+.tier-2{background:rgba(34,197,94,0.1);color:#4ade80;border:1px solid rgba(34,197,94,0.2);}
+.tier-3{background:rgba(59,130,246,0.1);color:#60a5fa;border:1px solid rgba(59,130,246,0.2);}
+.tier-4{background:rgba(168,85,247,0.1);color:#c084fc;border:1px solid rgba(168,85,247,0.2);}
+.tier-5{background:rgba(255,215,0,0.1);color:var(--gold);border:1px solid rgba(255,215,0,0.2);}
+.tier-6{background:rgba(239,68,68,0.1);color:#f87171;border:1px solid rgba(239,68,68,0.2);}
+.tier-7{background:linear-gradient(90deg,rgba(255,0,128,0.12),rgba(128,0,255,0.12));color:#fff;border:1px solid rgba(255,215,0,0.35);animation:rainbow 3s linear infinite;}
+@keyframes rainbow{0%{border-color:rgba(255,80,80,0.6);}25%{border-color:rgba(255,215,0,0.6);}50%{border-color:rgba(80,200,255,0.6);}75%{border-color:rgba(180,80,255,0.6);}100%{border-color:rgba(255,80,80,0.6);}}
+.tier-filter{display:flex;gap:0.5rem;flex-wrap:wrap;margin-bottom:1.5rem;}
+.tier-btn{padding:0.28rem 0.85rem;border-radius:20px;font-size:0.7rem;font-weight:600;letter-spacing:0.08em;cursor:pointer;border:1px solid rgba(255,255,255,0.08);background:rgba(255,255,255,0.03);color:rgba(255,255,255,0.4);transition:all 0.2s;}
+.tier-btn:hover,.tier-btn.active{background:rgba(138,43,226,0.12);border-color:rgba(138,43,226,0.4);color:rgba(200,150,255,0.9);}
+.powers-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:0.7rem;}
+.power-card{background:rgba(255,255,255,0.02);border-radius:10px;padding:0.9rem;border:1px solid rgba(255,255,255,0.04);transition:transform 0.2s,border-color 0.2s;}
+.power-card:hover{transform:translateY(-3px);}
+.power-emoji{font-size:1.4rem;margin-bottom:0.4rem;}
+.power-name{font-size:0.8rem;font-weight:600;margin-bottom:0.3rem;color:rgba(255,255,255,0.85);}
+.power-move{font-size:0.63rem;color:rgba(255,255,255,0.2);margin-bottom:0.4rem;}
+.power-bonuses{display:flex;gap:0.3rem;flex-wrap:wrap;}
+.bonus{font-size:0.6rem;padding:0.1rem 0.35rem;border-radius:4px;}
+.bonus.atk{color:var(--red);background:rgba(248,113,113,0.07);}
+.bonus.def{color:var(--blue);background:rgba(96,165,250,0.07);}
+.bonus.spd{color:var(--green);background:rgba(74,222,128,0.07);}
+.divider{height:1px;background:linear-gradient(90deg,transparent,rgba(138,43,226,0.15),transparent);margin:0 2.5rem;}
+.no-data{text-align:center;padding:3rem;color:rgba(255,255,255,0.15);font-size:0.82rem;letter-spacing:0.1em;}
+.offline-banner{background:rgba(239,68,68,0.06);border:1px solid rgba(239,68,68,0.15);border-radius:10px;padding:1rem 1.5rem;color:rgba(239,68,68,0.7);font-size:0.82rem;text-align:center;margin-bottom:1.5rem;}
+.my-profile{background:linear-gradient(135deg,rgba(138,43,226,0.06),rgba(75,0,130,0.04));border:1px solid rgba(138,43,226,0.2);border-radius:14px;padding:1.5rem;margin-bottom:1.5rem;display:flex;align-items:center;gap:1.5rem;flex-wrap:wrap;}
+.my-profile-avatar{width:54px;height:54px;border-radius:50%;object-fit:cover;border:2px solid rgba(138,43,226,0.4);box-shadow:0 0 16px rgba(138,43,226,0.2);}
+.my-profile-avatar-fallback{width:54px;height:54px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.4rem;border:2px solid rgba(138,43,226,0.4);flex-shrink:0;}
+.my-profile-info{flex:1;}
+.my-profile-name{font-weight:700;font-size:1.05rem;color:#fff;margin-bottom:0.2rem;}
+.my-profile-title{font-size:0.7rem;color:rgba(180,120,255,0.6);letter-spacing:0.1em;text-transform:uppercase;}
+.my-profile-stats{display:flex;gap:0.45rem;flex-wrap:wrap;margin-top:0.6rem;}
+.my-profile-tag{font-size:0.66rem;padding:0.18rem 0.45rem;border-radius:5px;background:rgba(255,255,255,0.04);color:rgba(255,255,255,0.4);}
+</style>
+</head>
+<body>
+<canvas id="bg"></canvas>
+<div class="nebula n1"></div>
+<div class="nebula n2"></div>
+<div class="nebula n3"></div>
+<nav>
+  <a href="index.html" class="nav-logo">RYNKAI</a>
+  <div class="nav-links">
+    <a href="#stats">Stats</a>
+    <a href="#leaderboard">Leaderboard</a>
+    <a href="#rynkai">Fighters</a>
+    <a href="#powers">Powers</a>
+  </div>
+  <div class="nav-right">
+    <span class="last-updated" id="lastUpdated"></span>
+    <div id="userDisplay"></div>
+  </div>
+</nav>
+<main>
+  <div class="hero">
+    <h1>House of the Rynkais</h1>
+    <p>Live server stats &amp; fighter registry</p>
+  </div>
+  <div id="myProfileSection"></div>
+  <div class="section" id="stats">
+    <div class="section-title gold">Server Stats</div>
+    <div class="stats-grid" id="statsGrid"><div class="no-data">Loading...</div></div>
+  </div>
+  <div class="divider"></div>
+  <div class="section" id="leaderboard">
+    <div class="section-title gold">Wealth Leaderboard</div>
+    <div class="leaderboard" id="lbList"><div class="no-data">Loading...</div></div>
+  </div>
+  <div class="divider"></div>
+  <div class="section" id="rynkai">
+    <div class="section-title purple">Awakened Fighters</div>
+    <div id="throneSection"></div>
+    <div class="rynkai-grid" id="rynkaiGrid"><div class="no-data">Loading...</div></div>
+  </div>
+  <div class="divider"></div>
+  <div class="section" id="powers">
+    <div class="section-title purple">All Powers</div>
+    <div class="tier-filter" id="tierFilter"></div>
+    <div class="powers-grid" id="powersGrid"></div>
+  </div>
+</main>
+<script>
+const API_URLS=["https://making-decrease-daunting.ngrok-free.dev/data","data_export.json"];
+async function fetchWithTimeout(url,ms){const c=new AbortController();const id=setTimeout(()=>c.abort(),ms);try{const r=await fetch(url,{signal:c.signal});clearTimeout(id);return r;}catch(e){clearTimeout(id);throw e;}}
+const TIER_COLORS=["","rgba(150,150,150,0.3)","rgba(34,197,94,0.3)","rgba(59,130,246,0.3)","rgba(168,85,247,0.3)","rgba(255,215,0,0.3)","rgba(239,68,68,0.3)","rgba(255,215,0,0.5)"];
+const TIER_NAMES=["","Common","Uncommon","Rare","Epic","Legendary","Mythic","Transcendent"];
+const POWERS={"ember-fist":{e:"&#x1F525;",t:1,atk:15,def:5,spd:5,move:"Ember Punch"},"stone-skin":{e:"&#x1FAA8;",t:1,atk:5,def:20,spd:0,move:"Stone Guard"},"wind-step":{e:"&#x1F4A8;",t:1,atk:5,def:5,spd:20,move:"Gust Step"},"spark-touch":{e:"&#x26A1;",t:1,atk:12,def:8,spd:5,move:"Spark Jab"},"frost-breath":{e:"&#x2744;",t:1,atk:10,def:10,spd:5,move:"Frost Puff"},"mud-shield":{e:"&#x1F7EB;",t:1,atk:5,def:18,spd:2,move:"Mud Wall"},"leaf-blade":{e:"&#x1F343;",t:1,atk:14,def:6,spd:5,move:"Leaf Slash"},"smoke-veil":{e:"&#x1F32B;",t:1,atk:8,def:8,spd:10,move:"Smoke Screen"},"iron-knuckle":{e:"&#x1F94A;",t:1,atk:18,def:5,spd:2,move:"Iron Punch"},"water-whip":{e:"&#x1F4A7;",t:1,atk:13,def:7,spd:5,move:"Water Lash"},"sand-burst":{e:"&#x1F3DC;",t:1,atk:11,def:9,spd:5,move:"Sand Blast"},"echo-shout":{e:"&#x1F4E2;",t:1,atk:10,def:10,spd:5,move:"Echo Yell"},"vine-wrap":{e:"&#x1F33F;",t:1,atk:8,def:15,spd:2,move:"Vine Bind"},"pebble-shot":{e:"&#x1FAA8;",t:1,atk:12,def:8,spd:5,move:"Pebble Fire"},"heat-aura":{e:"&#x1F321;",t:1,atk:10,def:10,spd:5,move:"Heat Wave"},"shadow-step":{e:"&#x1F311;",t:2,atk:18,def:10,spd:18,move:"Shadow Dash"},"thunder-clap":{e:"&#x26A1;",t:2,atk:25,def:10,spd:8,move:"Thunder Slam"},"ice-lance":{e:"&#x1F9CA;",t:2,atk:28,def:8,spd:8,move:"Ice Spike"},"flame-kick":{e:"&#x1F525;",t:2,atk:22,def:12,spd:12,move:"Flame Heel"},"earth-slam":{e:"&#x1F30D;",t:2,atk:20,def:18,spd:5,move:"Quake Slam"},"gale-fist":{e:"&#x1F32A;",t:2,atk:24,def:10,spd:14,move:"Gale Strike"},"poison-mist":{e:"&#x2620;",t:2,atk:20,def:12,spd:10,move:"Toxic Cloud"},"magnet-pull":{e:"&#x1F9F2;",t:2,atk:18,def:16,spd:10,move:"Magnet Crush"},"lava-coat":{e:"&#x1F30B;",t:2,atk:26,def:14,spd:5,move:"Lava Armor"},"crystal-shard":{e:"&#x1F48E;",t:2,atk:24,def:14,spd:8,move:"Crystal Burst"},"bone-crush":{e:"&#x1F9B4;",t:2,atk:28,def:8,spd:8,move:"Bone Break"},"storm-eye":{e:"&#x1F329;",t:2,atk:22,def:12,spd:12,move:"Storm Sight"},"gravity-push":{e:"&#x1F300;",t:2,atk:20,def:14,spd:12,move:"Gravity Shove"},"blood-surge":{e:"&#x1FA78;",t:2,atk:30,def:6,spd:8,move:"Blood Rush"},"mirror-image":{e:"&#x1FA9E;",t:2,atk:15,def:20,spd:12,move:"Mirror Clone"},"plasma-burst":{e:"&#x1F535;",t:3,atk:35,def:15,spd:15,move:"Plasma Shot"},"void-slash":{e:"&#x1F30C;",t:3,atk:40,def:12,spd:12,move:"Void Cut"},"solar-flare":{e:"&#x2600;",t:3,atk:38,def:14,spd:14,move:"Solar Blast"},"tidal-wave":{e:"&#x1F30A;",t:3,atk:36,def:16,spd:14,move:"Tidal Crash"},"lightning-body":{e:"&#x26A1;",t:3,atk:32,def:18,spd:22,move:"Thunder Form"},"magma-fist":{e:"&#x1F30B;",t:3,atk:42,def:12,spd:10,move:"Magma Blow"},"wind-blade":{e:"&#x1F32C;",t:3,atk:38,def:14,spd:18,move:"Wind Cutter"},"dark-matter":{e:"&#x1F573;",t:3,atk:36,def:18,spd:12,move:"Dark Crush"},"bone-armor":{e:"&#x1F9B4;",t:3,atk:25,def:35,spd:10,move:"Bone Shell"},"soul-drain":{e:"&#x1F47B;",t:3,atk:40,def:14,spd:12,move:"Soul Sap"},"time-skip":{e:"&#x23F1;",t:3,atk:30,def:20,spd:30,move:"Time Blink"},"acid-rain":{e:"&#x1F9EA;",t:3,atk:38,def:16,spd:12,move:"Acid Storm"},"iron-will":{e:"&#x1F6E1;",t:3,atk:20,def:40,spd:10,move:"Iron Fortress"},"phantom-strike":{e:"&#x1F441;",t:3,atk:44,def:10,spd:16,move:"Phantom Blow"},"nature-wrath":{e:"&#x1F333;",t:3,atk:36,def:18,spd:12,move:"Nature Surge"},"inferno-wave":{e:"&#x1F525;",t:4,atk:55,def:20,spd:18,move:"Inferno Surge"},"black-lightning":{e:"&#x26AB;",t:4,atk:58,def:18,spd:22,move:"Black Thunder"},"glacier-prison":{e:"&#x1F9CA;",t:4,atk:45,def:35,spd:15,move:"Glacier Cage"},"death-touch":{e:"&#x1F480;",t:4,atk:65,def:15,spd:15,move:"Death Tap"},"star-crash":{e:"&#x2B50;",t:4,atk:60,def:20,spd:20,move:"Star Fall"},"void-armor":{e:"&#x1F30C;",t:4,atk:40,def:50,spd:15,move:"Void Shell"},"dragon-breath":{e:"&#x1F409;",t:4,atk:62,def:18,spd:18,move:"Dragon Roar"},"gravity-well":{e:"&#x1F300;",t:4,atk:55,def:25,spd:15,move:"Gravity Crush"},"blood-moon":{e:"&#x1F315;",t:4,atk:60,def:20,spd:20,move:"Moon Surge"},"soul-shatter":{e:"&#x1F494;",t:4,atk:65,def:15,spd:18,move:"Soul Break"},"titan-fist":{e:"&#x1F44A;",t:4,atk:70,def:15,spd:12,move:"Titan Blow"},"storm-king":{e:"&#x26C8;",t:4,atk:58,def:22,spd:22,move:"Storm Command"},"abyss-walker":{e:"&#x1F573;",t:4,atk:52,def:28,spd:22,move:"Abyss Step"},"crimson-tide":{e:"&#x1FA78;",t:4,atk:68,def:18,spd:14,move:"Crimson Wave"},"earth-titan":{e:"&#x1F30D;",t:4,atk:45,def:55,spd:10,move:"Titan Guard"},"celestial-beam":{e:"&#x2728;",t:5,atk:80,def:30,spd:25,move:"Heaven Beam"},"demon-king":{e:"&#x1F608;",t:5,atk:90,def:25,spd:25,move:"Demon Surge"},"phoenix-rebirth":{e:"&#x1F985;",t:5,atk:75,def:35,spd:30,move:"Phoenix Flame"},"absolute-zero":{e:"&#x2744;",t:5,atk:70,def:45,spd:20,move:"Zero Freeze"},"thunder-god":{e:"&#x26A1;",t:5,atk:85,def:30,spd:35,move:"God Thunder"},"world-ender":{e:"&#x1F4A5;",t:5,atk:95,def:25,spd:20,move:"World Crack"},"time-lord":{e:"&#x23F3;",t:5,atk:75,def:35,spd:45,move:"Time Stop"},"void-king":{e:"&#x1F451;",t:5,atk:88,def:32,spd:28,move:"Void Reign"},"soul-reaper":{e:"&#x1F480;",t:5,atk:92,def:28,spd:28,move:"Soul Harvest"},"infinity-fist":{e:"&#x267E;",t:5,atk:100,def:25,spd:25,move:"Infinity Blow"},"star-forge":{e:"&#x2B50;",t:5,atk:85,def:35,spd:28,move:"Star Weapon"},"dragon-emperor":{e:"&#x1F409;",t:5,atk:90,def:30,spd:28,move:"Dragon Empire"},"nature-god":{e:"&#x1F33F;",t:5,atk:80,def:40,spd:28,move:"Nature Reign"},"blood-emperor":{e:"&#x1FA78;",t:5,atk:95,def:28,spd:25,move:"Blood Reign"},"chaos-lord":{e:"&#x1F300;",t:5,atk:98,def:26,spd:24,move:"Chaos Surge"},"rynkai-awakening":{e:"&#x1F4AB;",t:6,atk:120,def:50,spd:50,move:"Rynkai Burst"},"eternal-flame":{e:"&#x1F525;",t:6,atk:130,def:45,spd:45,move:"Eternal Burn"},"void-emperor":{e:"&#x1F30C;",t:6,atk:125,def:55,spd:40,move:"Void Domination"},"heaven-piercer":{e:"&#x2601;",t:6,atk:140,def:40,spd:40,move:"Heaven Stab"},"death-god":{e:"&#x1F480;",t:6,atk:135,def:45,spd:40,move:"Death Reign"},"time-destroyer":{e:"&#x23F1;",t:6,atk:125,def:50,spd:55,move:"Time Shatter"},"cosmos-fist":{e:"&#x1F320;",t:6,atk:145,def:42,spd:38,move:"Cosmos Blow"},"dragon-god":{e:"&#x1F409;",t:6,atk:138,def:48,spd:38,move:"Dragon Ascend"},"soul-emperor":{e:"&#x1F47B;",t:6,atk:130,def:50,spd:45,move:"Soul Command"},"infinity-armor":{e:"&#x267E;",t:6,atk:100,def:90,spd:35,move:"Infinity Guard"},"star-destroyer":{e:"&#x1F4A5;",t:6,atk:150,def:40,spd:35,move:"Star Crush"},"blood-god":{e:"&#x1FA78;",t:6,atk:142,def:44,spd:38,move:"Blood Ascend"},"rynkai-true-form":{e:"&#x1F31F;",t:7,atk:200,def:100,spd:100,move:"TRUE RYNKAI"},"beyond-existence":{e:"&#x2734;",t:7,atk:220,def:90,spd:90,move:"Beyond Strike"},"omega-destroyer":{e:"&#x1F4A5;",t:7,atk:240,def:80,spd:80,move:"Omega Blast"},"absolute-god":{e:"&#x1F441;",t:7,atk:210,def:100,spd:90,move:"God Strike"},"universe-breaker":{e:"&#x1F30C;",t:7,atk:250,def:85,spd:85,move:"Universe Crack"},"eternal-void":{e:"&#x1F573;",t:7,atk:230,def:95,spd:85,move:"Void Eternal"},"infinite-rynkai":{e:"&#x267E;",t:7,atk:260,def:90,spd:90,move:"Infinite Burst"}};
+function fmt(n){const x=Number(n);if(x>=1e9)return"$"+(x/1e9).toFixed(1)+"B";if(x>=1e6)return"$"+(x/1e6).toFixed(1)+"M";return"$"+x.toLocaleString();}
+function cap(s){return s.replace(/-/g," ").replace(/\b\w/g,c=>c.toUpperCase());}
+function tc(t){return"tier-"+t;}
+let activeTier=0;
+function renderPowers(){
+  const tiers=[1,2,3,4,5,6,7];
+  document.getElementById("tierFilter").innerHTML=`<button class="tier-btn active" onclick="filterTier(0,this)">All</button>`+tiers.map(t=>`<button class="tier-btn" onclick="filterTier(${t},this)">${TIER_NAMES[t]}</button>`).join("");
+  buildPowerCards();
+}
+function filterTier(t,btn){activeTier=t;document.querySelectorAll(".tier-btn").forEach(b=>b.classList.remove("active"));btn.classList.add("active");buildPowerCards();}
+function buildPowerCards(){
+  const g=document.getElementById("powersGrid");
+  const entries=Object.entries(POWERS).filter(([,p])=>activeTier===0||p.t===activeTier);
+  g.innerHTML=entries.map(([key,p])=>`<div class="power-card" style="border-color:${TIER_COLORS[p.t]}"><div class="power-emoji">${p.e}</div><div class="power-name">${cap(key)}</div><div class="power-move">${p.move}</div><span class="tier-badge ${tc(p.t)}">${TIER_NAMES[p.t]}</span><div class="power-bonuses" style="margin-top:0.5rem"><span class="bonus atk">ATK +${p.atk}</span><span class="bonus def">DEF +${p.def}</span><span class="bonus spd">SPD +${p.spd}</span></div></div>`).join("");
+}
+async function loadData(){
+  let data=null;
+  for(const url of API_URLS){try{const res=await fetchWithTimeout(url,url.includes("ngrok")?6000:1500);if(!res.ok)continue;data=await res.json();break;}catch(e){continue;}}
+  if(!data){
+    const msg='<div class="offline-banner">Bot is offline or data unavailable.</div>';
+    document.getElementById("statsGrid").innerHTML=msg;
+    document.getElementById("lbList").innerHTML='<div class="no-data">No data</div>';
+    document.getElementById("rynkaiGrid").innerHTML='<div class="no-data">No data</div>';
+    return;
+  }
+  const usernames=data["_usernames"]||{};
+  function getName(uid){const u=usernames[uid];return u?(u.display_name||u.username||"User #"+uid.slice(-4)):"User #"+uid.slice(-4);}
+  let meId=null;try{const raw=sessionStorage.getItem("discordUser");if(raw){meId=JSON.parse(raw).id;}}catch(e){}
+  function isMe(uid){return meId&&uid===meId;}
+  const users=Object.entries(data).filter(([k])=>k!=="_usernames");
+  let totalBal=0,totalFights=0,powerCount={};
+  const awakened=[];
+  users.forEach(([uid,u])=>{
+    totalBal+=(u.balance||0);
+    const r=u.rynkai;
+    if(r&&r.awakened){totalFights+=(r.wins||0)+(r.losses||0);if(r.power)powerCount[r.power]=(powerCount[r.power]||0)+1;awakened.push({uid,u,r});}
+  });
+  const topPower=Object.entries(powerCount).sort((a,b)=>b[1]-a[1])[0];
+  const topPowerStr=topPower?(POWERS[topPower[0]]?.e||"")+" "+cap(topPower[0]):"-";
+  document.getElementById("statsGrid").innerHTML=`
+    <div class="stat-card"><div class="stat-icon">&#x1F465;</div><div class="stat-num">${users.length}</div><div class="stat-label">Total Players</div></div>
+    <div class="stat-card"><div class="stat-icon">&#x1F4B0;</div><div class="stat-num">${fmt(totalBal)}</div><div class="stat-label">Household Money Total</div></div>
+    <div class="stat-card"><div class="stat-icon">&#x26A1;</div><div class="stat-num">${awakened.length}</div><div class="stat-label">Awakened</div></div>
+    <div class="stat-card"><div class="stat-icon">&#x2694;</div><div class="stat-num">${totalFights}</div><div class="stat-label">Total Fights</div></div>
+    <div class="stat-card"><div class="stat-icon">&#x1F3C6;</div><div class="stat-num" style="font-size:1rem">${topPowerStr}</div><div class="stat-label">Most Used Power</div></div>`;
+  const sorted=[...users].sort((a,b)=>(b[1].balance||0)-(a[1].balance||0)).slice(0,10);
+  const medals=["&#x1F947;","&#x1F948;","&#x1F949;"];
+  document.getElementById("lbList").innerHTML=sorted.map(([uid,u],i)=>{
+    const r=u.rynkai;const pname=r?.power?cap(r.power):"";
+    return`<div class="lb-row ${i<3?"top-"+(i+1):""} ${isMe(uid)?"is-me":""}"><div class="lb-rank ${i<3?"rank-"+(i+1):""}">${medals[i]||"#"+(i+1)}</div><div><div class="lb-name">${getName(uid)}</div>${pname?`<div class="lb-power">${POWERS[r.power]?.e||""} ${pname}</div>`:""}</div><div class="lb-val">${fmt(u.balance||0)}</div></div>`;
+  }).join("")||'<div class="no-data">No data yet</div>';
+  awakened.sort((a,b)=>(b.r.level||1)-(a.r.level||1));
+  const EMPEROR_TITLE="Emperor & Empress of Rynkais";
+  const emperors=awakened.filter(({r})=>(r.title||"")===EMPEROR_TITLE);
+  const regular=awakened.filter(({r})=>(r.title||"")!==EMPEROR_TITLE);
+  const throneEl=document.getElementById("throneSection");
+  if(emperors.length){
+    const PC=12;
+    const cards=emperors.map(({uid,u,r})=>{
+      const p=POWERS[r.power]||{e:"&#x1F451;",t:5};
+      const wr=(r.wins||0)+(r.losses||0)>0?Math.round(((r.wins||0)/((r.wins||0)+(r.losses||0)))*100)+"%":"--";
+      const avatarBg=["","#555","#166534","#1e3a5f","#4c1d95","#78350f","#7f1d1d","linear-gradient(135deg,#7f1d1d,#4c1d95)"][p.t]||"#78350f";
+      const particles=Array.from({length:PC},(_,i)=>{const x=(i/PC*100).toFixed(1)+"%";const dur=(2.5+Math.random()*3).toFixed(2)+"s";const delay=(Math.random()*3).toFixed(2)+"s";const drift=(Math.random()*40-20).toFixed(0)+"px";const colors=["#ffd700","#ff8c00","#fff8dc","#ffec6e"];return`<div class="throne-particle" style="--x:${x};--dur:${dur};--delay:${delay};--drift:${drift};background:${colors[i%4]}"></div>`;}).join("");
+      return`<div class="throne-card"><div class="throne-particles">${particles}</div><div class="throne-shimmer"></div><div class="throne-crown">&#x1F451;</div><div class="throne-badge">&#x269C; Emperor &amp; Empress of Rynkais</div><div style="display:flex;align-items:center;gap:1rem;margin-bottom:0.8rem;"><div class="throne-avatar" style="background:${avatarBg}">${p.e}</div><div><div class="throne-name">${getName(uid)}</div><div class="throne-role">Ruler of the House of Rynkais</div></div></div><div class="throne-divider"></div><span class="tier-badge ${tc(p.t)}">${TIER_NAMES[p.t]||"?"}</span><div class="throne-power-name">${r.power?cap(r.power):"None"}</div><div class="throne-stats"><span class="ts lv">Lv.${r.level||1}</span><span class="ts">${(r.xp||0).toLocaleString()} XP</span><span class="ts atk">ATK ${(r.atk||0).toLocaleString()}</span><span class="ts def">DEF ${(r.def||0).toLocaleString()}</span><span class="ts spd">SPD ${(r.spd||0).toLocaleString()}</span><span class="ts wl">${r.wins||0}W ${r.losses||0}L &middot; ${wr}</span></div></div>`;
+    }).join("");
+    throneEl.innerHTML=`<div class="throne-title">&#x1F451; The Throne</div><div class="throne-grid">${cards}</div>`;
+  } else { throneEl.innerHTML=""; }
+  if(!regular.length){
+    document.getElementById("rynkaiGrid").innerHTML='<div class="no-data">No awakened fighters yet</div>';
+  } else {
+    document.getElementById("rynkaiGrid").innerHTML=regular.map(({uid,u,r})=>{
+      const p=POWERS[r.power]||{e:"?",t:1};
+      const wr=(r.wins||0)+(r.losses||0)>0?Math.round(((r.wins||0)/((r.wins||0)+(r.losses||0)))*100)+"%":"--";
+      const avatarBg=["","#555","#166534","#1e3a5f","#4c1d95","#78350f","#7f1d1d","linear-gradient(135deg,#7f1d1d,#4c1d95)"][p.t]||"#333";
+      return`<div class="rynkai-card ${isMe(uid)?"is-me":""}" style="border-color:${isMe(uid)?"rgba(138,43,226,0.4)":TIER_COLORS[p.t]||"rgba(255,255,255,0.05)"}"><div class="rynkai-header"><div class="rynkai-avatar" style="background:${avatarBg}">${p.e}</div><div><div class="rynkai-name">${getName(uid)}</div><div class="rynkai-title">${r.title||"Awakened"}</div></div></div><span class="tier-badge ${tc(p.t)}">${TIER_NAMES[p.t]||"?"}</span><div class="rynkai-power-name">${r.power?cap(r.power):"None"}</div><div class="rynkai-stats"><span class="rs lv">Lv.${r.level||1}</span><span class="rs">${(r.xp||0).toLocaleString()} XP</span><span class="rs atk">ATK ${(r.atk||0).toLocaleString()}</span><span class="rs def">DEF ${(r.def||0).toLocaleString()}</span><span class="rs spd">SPD ${(r.spd||0).toLocaleString()}</span><span class="rs">${r.wins||0}W ${r.losses||0}L &middot; ${wr}</span></div></div>`;
+    }).join("");
+  }
+  if(data._lastUpdated){document.getElementById("lastUpdated").textContent="Updated "+new Date(data._lastUpdated).toLocaleString();}
+  const profileEl=document.getElementById("myProfileSection");
+  if(profileEl&&meId&&data[meId]){
+    const me=data[meId];const mr=me.rynkai||{};const mp=POWERS[mr.power]||{e:"?",t:1};
+    const du=JSON.parse(sessionStorage.getItem("discordUser")||"{}");
+    const avatarHtml=du.avatar?`<img class="my-profile-avatar" src="${du.avatar}">`:`<div class="my-profile-avatar-fallback" style="background:${["","#555","#166534","#1e3a5f","#4c1d95","#78350f","#7f1d1d"][mp.t]||"#333"}">${mp.e}</div>`;
+    const wr=(mr.wins||0)+(mr.losses||0)>0?Math.round(((mr.wins||0)/((mr.wins||0)+(mr.losses||0)))*100)+"%":"--";
+    const rank=[...users].sort((a,b)=>(b[1].balance||0)-(a[1].balance||0)).findIndex(([uid])=>uid===meId)+1;
+    profileEl.innerHTML=`<div class="section" style="padding-bottom:0"><div class="section-title gold">&#x1F464; My Profile</div><div class="my-profile">${avatarHtml}<div class="my-profile-info"><div class="my-profile-name">${du.display_name||getName(meId)}</div><div class="my-profile-title">${mr.title||"Not Awakened"} &middot; ${mp.e} ${mr.power?cap(mr.power):"No Power"}</div><div class="my-profile-stats"><span class="my-profile-tag">&#x1F4B0; ${fmt(me.balance||0)}</span>${mr.awakened?`<span class="my-profile-tag">Lv.${mr.level||1}</span><span class="my-profile-tag">${(mr.xp||0).toLocaleString()} XP</span><span class="my-profile-tag">ATK ${(mr.atk||0).toLocaleString()}</span><span class="my-profile-tag">DEF ${(mr.def||0).toLocaleString()}</span><span class="my-profile-tag">SPD ${(mr.spd||0).toLocaleString()}</span><span class="my-profile-tag">${mr.wins||0}W ${mr.losses||0}L &middot; ${wr}</span>`:""} ${rank>0?`<span class="my-profile-tag">&#x1F3C6; Rank #${rank}</span>`:""}</div></div></div></div>`;
+  } else if(profileEl){profileEl.innerHTML="";}
+}
+const canvas=document.getElementById("bg"),ctx=canvas.getContext("2d");
+let stars=[];
+function resize(){canvas.width=window.innerWidth;canvas.height=window.innerHeight;stars=Array.from({length:250},()=>({x:Math.random()*canvas.width,y:Math.random()*canvas.height,r:Math.random()*1.2+0.1,o:Math.random()*0.5+0.1,tw:Math.random()*Math.PI*2,purple:Math.random()<0.12}));}
+function drawBg(){ctx.fillStyle="rgba(0,0,2,0.94)";ctx.fillRect(0,0,canvas.width,canvas.height);stars.forEach(s=>{s.tw+=0.01;const o=s.o*(0.4+0.6*Math.sin(s.tw));ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fillStyle=s.purple?`rgba(138,43,226,${o})`:`rgba(255,255,255,${o*0.6})`;ctx.fill();});requestAnimationFrame(drawBg);}
+window.addEventListener("resize",resize);
+resize();drawBg();
+renderPowers();
+loadData();
+function showUserDisplay(){
+  const el=document.getElementById("userDisplay");if(!el)return;
+  const raw=sessionStorage.getItem("discordUser");
+  if(raw){try{const u=JSON.parse(raw);el.innerHTML='<div class="user-pill"><img class="user-avatar" src="'+u.avatar+'" onerror="this.style.display=\'none\'"/><span class="user-name">'+u.display_name+'</span></div><button class="logout-btn" onclick="logout()">logout</button>';}catch(e){}}
+  else if(sessionStorage.getItem("guestMode")){el.innerHTML='<span class="guest-pill">Guest</span><button class="logout-btn" onclick="logout()">exit</button>';}
+}
+function logout(){sessionStorage.clear();window.location.href="index.html";}
+showUserDisplay();
+</script>
+<!-- Music button -->
+<div id="musicBtn" onclick="toggleMusic()" style="position:fixed;bottom:1.5rem;right:1.5rem;z-index:999;width:42px;height:42px;border-radius:50%;background:rgba(138,43,226,0.1);border:1px solid rgba(138,43,226,0.3);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all 0.3s;backdrop-filter:blur(10px);" title="Toggle music">
+  <span id="musicIcon" style="font-size:1rem;">&#x1F50A;</span>
+</div>
+<div id="ytHolder" style="position:fixed;bottom:-200px;left:-200px;width:1px;height:1px;overflow:hidden;"></div>
+<script>
+const VIDEO_ID = "vBKFMDaHNgs";
+let musicPlaying = false, ytFrame = null;
+function createPlayer(autoplay){
+  const src = "https://www.youtube.com/embed/" + VIDEO_ID
+    + "?enablejsapi=1&autoplay=" + (autoplay?1:0)
+    + "&loop=1&playlist=" + VIDEO_ID + "&controls=1&mute=0";
+  const iframe = document.createElement("iframe");
+  iframe.src = src;
+  iframe.allow = "autoplay; encrypted-media";
+  iframe.width = "320";
+  iframe.height = "180";
+  iframe.style.cssText = "border:none;opacity:0;pointer-events:none;";
+  document.getElementById("ytHolder").innerHTML = "";
+  document.getElementById("ytHolder").appendChild(iframe);
+  ytFrame = iframe;
+  if(autoplay){
+    musicPlaying = true;
+    document.getElementById("musicIcon").innerHTML = "&#x23F8;";
+    document.getElementById("musicBtn").style.borderColor = "rgba(138,43,226,0.7)";
+    document.getElementById("musicBtn").style.background = "rgba(138,43,226,0.2)";
+  }
+}
+function toggleMusic(){
+  if(!ytFrame){ createPlayer(true); return; }
+  if(!musicPlaying){
+    ytFrame.contentWindow.postMessage(JSON.stringify({event:"command",func:"playVideo",args:""}), "*");
+    document.getElementById("musicIcon").innerHTML = "&#x23F8;";
+    document.getElementById("musicBtn").style.borderColor = "rgba(138,43,226,0.7)";
+    document.getElementById("musicBtn").style.background = "rgba(138,43,226,0.2)";
+    musicPlaying = true;
+  } else {
+    ytFrame.contentWindow.postMessage(JSON.stringify({event:"command",func:"pauseVideo",args:""}), "*");
+    document.getElementById("musicIcon").innerHTML = "&#x1F50A;";
+    document.getElementById("musicBtn").style.borderColor = "rgba(138,43,226,0.3)";
+    document.getElementById("musicBtn").style.background = "rgba(138,43,226,0.1)";
+    musicPlaying = false;
+  }
+}
+if(sessionStorage.getItem("autoplayMusic") === "1"){
+  sessionStorage.removeItem("autoplayMusic");
+  createPlayer(true);
+}
+</script>
+</body>
+</html>
